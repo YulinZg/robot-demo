@@ -1,0 +1,13 @@
+flowchart TD
+  Browser["Mac Browser"] --> Console["Web Console"]
+  Console --> Gateway["Robot Gateway<br/>FastAPI / WebSocket / rclpy"]
+  Gateway --> Cmd["/cmd_vel<br/>geometry_msgs/Twist"]
+  Cmd --> Base["simulated_base"]
+  Base --> Odom["/odom<br/>nav_msgs/Odometry"]
+  Base --> Battery["/battery_state<br/>sensor_msgs/BatteryState"]
+  Base --> Diagnostics["/diagnostics<br/>diagnostic_msgs/DiagnosticArray"]
+  Odom --> Gateway
+  Battery --> Gateway
+  Diagnostics --> Gateway
+  Gateway --> Logs["logs/robot-events.jsonl"]
+  Gateway --> Console
