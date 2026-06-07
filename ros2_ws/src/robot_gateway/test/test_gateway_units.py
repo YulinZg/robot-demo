@@ -3,6 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import rclpy
+from robot_gateway.app import GatewayRosNode
 from robot_gateway.jsonl_logger import JsonlLogger
 from robot_gateway.state import RobotStateStore
 
@@ -33,6 +35,23 @@ class JsonlLoggerTest(unittest.TestCase):
             event = json.loads(lines[0])
             self.assertEqual(event["type"], "estop")
             self.assertEqual(event["payload"], {"reason": "button"})
+
+
+class GatewayRosNodeTest(unittest.TestCase):
+    def test_keeps_ros_logger_available_after_event_logger_is_attached(self):
+        node = None
+        if not rclpy.ok():
+            rclpy.init()
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                node = GatewayRosNode(RobotStateStore(), JsonlLogger(Path(tmpdir)))
+
+                node.get_logger().info("startup test")
+        finally:
+            if node is not None:
+                node.destroy_node()
+            if rclpy.ok():
+                rclpy.shutdown()
 
 
 if __name__ == "__main__":

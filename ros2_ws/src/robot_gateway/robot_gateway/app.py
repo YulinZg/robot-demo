@@ -31,7 +31,7 @@ class GatewayRosNode(Node):
     def __init__(self, store: RobotStateStore, logger: JsonlLogger) -> None:
         super().__init__("robot_gateway")
         self._store = store
-        self._logger = logger
+        self._event_logger = logger
         self._publish_lock = threading.Lock()
         self._cmd_pub = self.create_publisher(Twist, "/cmd_vel", 10)
         self.create_subscription(Odometry, "/odom", self._handle_odom, 10)
