@@ -76,7 +76,11 @@ class GatewayRosNode(Node):
             return
         status = msg.status[0]
         values = {item.key: item.value for item in status.values}
-        self._store.update_diagnostics(level=status.level, message=status.message, values=values)
+        self._store.update_diagnostics(
+            level=_diagnostic_level_as_int(status.level),
+            message=status.message,
+            values=values,
+        )
 
 
 def create_app() -> FastAPI:
@@ -167,6 +171,12 @@ def _yaw_from_quaternion(quaternion) -> float:
     siny_cosp = 2.0 * (quaternion.w * quaternion.z + quaternion.x * quaternion.y)
     cosy_cosp = 1.0 - 2.0 * (quaternion.y * quaternion.y + quaternion.z * quaternion.z)
     return atan2(siny_cosp, cosy_cosp)
+
+
+def _diagnostic_level_as_int(level) -> int:
+    if isinstance(level, (bytes, bytearray)):
+        return int(level[0]) if level else 0
+    return int(level)
 
 
 def main() -> None:

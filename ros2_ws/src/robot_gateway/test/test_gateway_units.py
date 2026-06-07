@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import rclpy
+from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus
 from robot_gateway.app import GatewayRosNode
 from robot_gateway.jsonl_logger import JsonlLogger
 from robot_gateway.state import RobotStateStore
@@ -47,6 +48,29 @@ class GatewayRosNodeTest(unittest.TestCase):
                 node = GatewayRosNode(RobotStateStore(), JsonlLogger(Path(tmpdir)))
 
                 node.get_logger().info("startup test")
+        finally:
+            if node is not None:
+                node.destroy_node()
+            if rclpy.ok():
+                rclpy.shutdown()
+
+    def test_diagnostics_snapshot_is_json_serializable(self):
+        node = None
+        if not rclpy.ok():
+            rclpy.init()
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                store = RobotStateStore()
+                node = GatewayRosNode(store, JsonlLogger(Path(tmpdir)))
+                diagnostics = DiagnosticArray()
+                status = DiagnosticStatus()
+                status.level = DiagnosticStatus.WARN
+                status.message = "command timeout stop"
+                diagnostics.status = [status]
+
+                node._handle_diagnostics(diagnostics)
+
+                json.dumps(store.snapshot())
         finally:
             if node is not None:
                 node.destroy_node()
