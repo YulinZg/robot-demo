@@ -55,6 +55,26 @@ make down
 http://localhost:8000
 ```
 
+## 本机验证状态
+
+当前代码已经通过不依赖 ROS2/Docker 的本地检查：
+
+```bash
+PYTHONPATH=ros2_ws/src/simulated_base python3 -m unittest ros2_ws/src/simulated_base/test/test_simulation.py -v
+PYTHONPATH=ros2_ws/src/robot_gateway python3 -m unittest ros2_ws/src/robot_gateway/test/test_gateway_units.py -v
+node --check web_console/app.js
+```
+
+如果运行 `make test` 或 `make up` 时看到 `docker: command not found`，说明 Mac 上还没有可用的 Docker CLI。安装 Docker Desktop 或 Colima 后，再执行：
+
+```bash
+make build
+make test
+make up
+```
+
+`make up` 成功后，浏览器打开 `http://localhost:8000`。
+
 ## 项目结构
 
 ```text
