@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Robotics Lab</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Codex Robotics Lab</h1>
+          <p>ROS2 teleoperation demo</p>
+        </div>
+        <div class="connection" data-status="offline">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="connection-label">Offline</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <section class="panel control-panel" aria-label="Drive controls">
+          <div class="panel-header">
+            <h2>Drive</h2>
+            <button id="estop" class="estop" type="button">E-Stop</button>
+          </div>
+
+          <div class="speed-row">
+            <label for="speed">Speed</label>
+            <input id="speed" type="range" min="0.1" max="1" value="0.45" step="0.05" />
+            <output id="speed-value" for="speed">45%</output>
+          </div>
+
+          <div class="pad" aria-label="Direction pad">
+            <button class="pad-button ghost" type="button" aria-hidden="true" tabindex="-1"></button>
+            <button class="pad-button" type="button" data-linear="1" data-angular="0">Forward</button>
+            <button class="pad-button ghost" type="button" aria-hidden="true" tabindex="-1"></button>
+            <button class="pad-button" type="button" data-linear="0" data-angular="1">Left</button>
+            <button class="pad-button stop" type="button" data-linear="0" data-angular="0">Stop</button>
+            <button class="pad-button" type="button" data-linear="0" data-angular="-1">Right</button>
+            <button class="pad-button ghost" type="button" aria-hidden="true" tabindex="-1"></button>
+            <button class="pad-button" type="button" data-linear="-1" data-angular="0">Reverse</button>
+            <button class="pad-button ghost" type="button" aria-hidden="true" tabindex="-1"></button>
+          </div>
+        </section>
+
+        <section class="panel state-panel" aria-label="Robot state">
+          <div class="panel-header">
+            <h2>State</h2>
+            <span id="diagnostic-pill" class="diagnostic-pill">starting</span>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span>X</span>
+              <strong id="odom-x">0.000 m</strong>
+            </div>
+            <div class="metric">
+              <span>Y</span>
+              <strong id="odom-y">0.000 m</strong>
+            </div>
+            <div class="metric">
+              <span>Yaw</span>
+              <strong id="odom-yaw">0.000 rad</strong>
+            </div>
+            <div class="metric">
+              <span>Linear</span>
+              <strong id="linear">0.000 m/s</strong>
+            </div>
+            <div class="metric">
+              <span>Angular</span>
+              <strong id="angular">0.000 rad/s</strong>
+            </div>
+            <div class="metric">
+              <span>Battery</span>
+              <strong id="battery">100%</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel events-panel" aria-label="Event stream">
+        <div class="panel-header">
+          <h2>Events</h2>
+          <button id="reconnect" class="secondary" type="button">Reconnect</button>
+        </div>
+        <ol id="events" class="events"></ol>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
