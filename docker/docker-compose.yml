@@ -1,0 +1,20 @@
+services:
+  robot-demo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    working_dir: /workspace/ros2_ws
+    volumes:
+      - ..:/workspace
+    ports:
+      - "8000:8000"
+    environment:
+      ROS_DOMAIN_ID: "42"
+      PYTHONUNBUFFERED: "1"
+      WEB_CONSOLE_DIR: /workspace/web_console
+      ROBOT_LOG_DIR: /workspace/logs
+    command: >
+      bash -lc "source /opt/ros/jazzy/setup.bash &&
+      colcon build --symlink-install &&
+      source install/setup.bash &&
+      ros2 launch robot_bringup demo.launch.py"
