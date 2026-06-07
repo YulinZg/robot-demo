@@ -13,6 +13,8 @@
   <exec_depend>robot_gateway</exec_depend>
   <exec_depend>simulated_base</exec_depend>
 
+  <test_depend>python3-pytest</test_depend>
+
   <export>
     <build_type>ament_python</build_type>
   </export>

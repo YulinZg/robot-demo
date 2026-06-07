@@ -20,4 +20,5 @@ setup(
     maintainer_email="daydream@example.com",
     description="Launch files for the Codex Robotics Lab demo stack.",
     license="MIT",
+    tests_require=["pytest"],
 )
